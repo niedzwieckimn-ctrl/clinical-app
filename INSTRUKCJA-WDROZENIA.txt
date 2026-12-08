@@ -1,0 +1,31 @@
+AKTUALIZACJA: KOSMETYKI LICZONE NA MASĘ LUB NA SZTUKI
+
+Paczka zawiera wyłącznie pliki nowe i zmienione względem paczki:
+clinical-app-main (8).zip
+
+KOLEJNOŚĆ WDROŻENIA
+
+1. W Supabase otwórz SQL Editor.
+2. Wykonaj zawartość pliku:
+   supabase/migrations/202612080001_add_cosmetic_unit_pricing.sql
+3. Dopiero po poprawnym wykonaniu migracji podmień pliki w repozytorium GitHub,
+   zachowując ich katalogi.
+4. Poczekaj na zakończenie wdrożenia Netlify.
+5. Jeżeli telefon lub przeglądarka pokazuje starą wersję, zamknij aplikację
+   i uruchom ją ponownie. Zmieniony service-worker usuwa poprzedni cache.
+
+CO ZMIENIA MIGRACJA
+
+- dodaje kolumnę package_unit: mass albo piece,
+- dodaje kolumnę package_count dla liczby sztuk,
+- wszystkie istniejące rekordy pozostają produktami liczonymi w gramach,
+- nie usuwa żadnych produktów ani cen,
+- nie zmienia polityk RLS ani uprawnień użytkowników.
+
+W APLIKACJI
+
+- Masa (g): podajesz masę opakowania i cenę; aplikacja liczy koszt 100 g,
+- Sztuki: podajesz liczbę sztuk w opakowaniu i cenę; aplikacja liczy cenę 1 sztuki.
+
+Plik tests/cosmetics-unit-pricing.test.mjs jest testem technicznym. Można go
+pozostawić w repozytorium. Polecenie testowe: npm test
